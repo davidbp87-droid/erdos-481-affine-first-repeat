@@ -4,7 +4,7 @@
 
 For maps x -> a_i x + b_i (i = 1,2,3) with sum 1/a_i > 1, let A_1 = (1),
 A_{k+1} = (a_i x + b_i)_{x in A_k, i}. Exact census of the first depth
-d at which A_d has a repeated element, over all 73,728 families with
+d at which a repeated element appears, over all 73,728 families with
 2 <= a_1 <= a_2 <= a_3 <= 16 and 1 <= b_i <= 16 (`data.csv`):
 
 depth:  1     2     3     4     5     6     7     8     9    10   11   12   13   14
@@ -13,6 +13,13 @@ count:  9918  9835  12725 13572 10827 9249  5018  2124  236  42   22   102  12  
 Maximum first-repeat depth in the box is 14, attained by 46 families,
 all with a = (2,2,13) (b patterns listed by `target481.c`, e.g.
 b = (2,15,1)). Every family in the box repeats by depth 14.
+
+Indexing correction (2026-12-27, after review): here depth d is the
+number of times the maps are applied, so with A_1 = (1) the first
+repeat at depth d lies in A_{d+1}, not in A_d as an earlier sentence
+said. In particular the maximum depth 14 means a first repeat in
+A_15, and "repeats by depth 14" means by A_15. The tabulated depths
+and counts are unchanged.
 
 ## Prior work (declared honestly)
 
@@ -38,7 +45,8 @@ and checked for duplicates (C: sort-based, `census481.c`; the 58
 families unresolved at depth 12 are resolved to depth 13/14 by
 `target481.c`). `verify_independent.py` is an independent set-based
 Python implementation: full census of the smaller box a <= 8, b <= 6
-(distribution 690,573,416,268,153,56,4 for depths 1..7, matching C),
+(distribution 690,573,416,268,153,56,4 for depths 1..7, i.e. first
+repeats in A_2..A_8, matching C),
 the extremal family a = (2,2,13), b = (2,15,1) checked to depth 14
 with witness words, and negative controls above.
 
